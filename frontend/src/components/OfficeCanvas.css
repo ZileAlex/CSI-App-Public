@@ -1,0 +1,96 @@
+.office-canvas-scroll {
+  width: 100%;
+  margin: 12px 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.office-canvas {
+  position: relative;
+  width: 640px;
+  max-width: none;
+  background: var(--color-bg);
+}
+
+.office-canvas__element {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.office-canvas__element-label {
+  font-size: 10px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.office-canvas__element--wall {
+  border: none;
+  border-radius: 2px;
+  background: var(--color-fg);
+}
+
+.office-canvas__desk {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px dashed var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg);
+  padding: 2px;
+  text-align: center;
+}
+
+.office-canvas__desk-code {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.office-canvas__desk-label {
+  font-size: 10px;
+  color: var(--color-muted);
+  line-height: 1.1;
+}
+
+.office-canvas__desk--free {
+  border-style: dashed;
+  border-color: var(--color-border);
+}
+
+.office-canvas__desk--booked,
+.office-canvas__desk--assigned {
+  border-style: solid;
+  border-color: var(--color-border);
+  background: var(--color-border);
+}
+
+.office-canvas__desk--own {
+  border-style: solid;
+  border-color: var(--color-fg);
+  border-width: 2px;
+}
+
+.office-canvas__desk--selected {
+  border-style: solid;
+  background: var(--color-fg);
+}
+
+.office-canvas__desk--selected .office-canvas__desk-code,
+.office-canvas__desk--selected .office-canvas__desk-label {
+  color: var(--color-bg);
+}

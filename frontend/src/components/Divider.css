@@ -1,0 +1,6 @@
+.divider {
+  height: 1px;
+  margin: 0 16px;
+  background: var(--color-border);
+  flex: 0 0 auto;
+}

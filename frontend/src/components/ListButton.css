@@ -1,0 +1,32 @@
+.list-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  text-align: left;
+  gap: 12px;
+}
+
+.list-button:disabled {
+  opacity: 0.4;
+}
+
+.list-button__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.list-button__label {
+  font-size: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-button__sublabel {
+  font-size: 13px;
+  color: var(--color-muted);
+}

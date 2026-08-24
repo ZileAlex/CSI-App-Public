@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: pocker-backend
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:pocker}
+    username: ${DB_USER:pocker}
+    password: ${DB_PASSWORD:pocker}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET:change-me-change-me-change-me-change-me-32}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:1440}
+  telegram:
+    bot-token: ${TELEGRAM_BOT_TOKEN:}
+    auth-date-max-age-seconds: ${TELEGRAM_AUTH_MAX_AGE_SECONDS:86400}
+    skip-validation: ${TELEGRAM_SKIP_VALIDATION:false}
+  room:
+    empty-ttl-minutes: ${ROOM_EMPTY_TTL_MINUTES:5}
+    code-length: 6
+
+logging:
+  level:
+    root: INFO
+    com.nsa: DEBUG
